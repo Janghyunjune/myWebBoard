@@ -8,6 +8,8 @@ router.route('/reg')
     res.render('register');
 })
 .post(async(req,res)=>{
+    // fetxh post data
+    const {userid, passwd, name, email} = req.body
 
 });
 
