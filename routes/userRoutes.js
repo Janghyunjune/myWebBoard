@@ -39,4 +39,13 @@ router.route('/reg')
     }
 });
 
+// 라우팅 설정
+router.route('/login')
+.get((req,res)=>{
+    res.render('login');
+})
+.post(async(req,res)=>{
+  
+});    
+
 module.exports = router;
