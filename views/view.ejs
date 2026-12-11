@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글보기</title>
+</head>
+<body>
+    <h1>글보기</h1>
+    <table border="1">
+        <tr>
+            <td>작성자</td>
+            <td><%= row.userid %></td>
+        </tr>
+        <tr>
+            <td>제목</td>
+            <td><%= row.title %></td>
+        </tr>
+        <tr>
+            <td>작성일</td>
+            <td><%= row.reg_date %></td>
+        </tr>
+        <tr>
+            <td>조회수</td>
+            <td><%= row.hit %></td>
+        </tr>
+        <tr>
+            <td>내용</td>
+            <!-- html 출력 %= %- 사용 -->
+            <td><%- row.content %></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="button" onclick="location.href='/board/list'">글목록</button>
+                <button type="button" onclick="location.href='/board/edit/<%= row.idx %>'">글수정</button>
+                <button type="button" onclick="location.href='/board/del/<%= row.idx %>'">글삭제</button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
