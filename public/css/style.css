@@ -278,6 +278,7 @@ textarea.form-control {
 
 .board-table {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
     font-size: 14px;
 }
@@ -290,6 +291,7 @@ textarea.form-control {
     border-top: 2px solid #334155;
     border-bottom: 1px solid #cbd5e1;
     text-align: center;
+    white-space: nowrap;
 }
 
 .board-table td {
@@ -297,10 +299,13 @@ textarea.form-control {
     border-bottom: 1px solid #e2e8f0;
     text-align: center;
     color: #334155;
+    white-space: nowrap;
 }
 
 .board-table td.title-cell {
     text-align: left;
+    white-space: normal;
+    min-width: 180px;
 }
 
 .board-table td.title-cell a {
