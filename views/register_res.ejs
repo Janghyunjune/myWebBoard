@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회원가입</title>
+    <title>회원가입 결과 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>회원 가입</h1>
-    <% if( error ) { %>
-        <p><%= msg %></p>
-        <button onclick="history.go(-1);">이전으로</button>
-    <% } else { %>
-        <p><%= name %>님, 가입을 환영합니다!</p>
-        <button onclick="location.href='/users/login'">로그인하기</button>
-    <% } %>
+    <div class="auth-wrapper">
+        <div class="card">
+            <div class="auth-title">
+                <h1>회원가입</h1>
+            </div>
+            <% if (error) { %>
+                <div class="alert alert-error"><%= msg %></div>
+                <div class="btn-group btn-group-center">
+                    <button type="button" onclick="history.go(-1);" class="btn btn-secondary">이전으로</button>
+                </div>
+            <% } else { %>
+                <div class="alert alert-success"><%= name %>님, 가입을 환영합니다!</div>
+                <div class="btn-group btn-group-center">
+                    <a href="/users/login" class="btn btn-primary">로그인하기</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
 </body>
 </html>

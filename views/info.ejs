@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 정보 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <div class="container">
+        <div class="card">
+            <div class="page-header">
+                <h1>내 정보 (마이페이지)</h1>
+                <a href="/board/list?mine=1" class="btn btn-secondary btn-sm">내가 쓴 글 보기</a>
+            </div>
+
+            <% if (msg) { %>
+                <div class="alert <%= error ? 'alert-error' : 'alert-success' %>"><%= msg %></div>
+            <% } %>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">작성한 게시글</div>
+                    <div class="stat-value"><%= stats.postCount %>개</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">내 글 총 조회수</div>
+                    <div class="stat-value"><%= stats.totalHit %>회</div>
+                </div>
+            </div>
+
+            <form action="/users/info" method="post">
+                <div class="form-group">
+                    <label for="userid">아이디</label>
+                    <input type="text" id="userid" name="userid" class="form-control" value="<%= user.userid %>" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name" class="form-control" value="<%= user.name %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email" class="form-control" value="<%= user.email %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="passwd">새 비밀번호 (변경할 경우에만 입력)</label>
+                    <input type="password" id="passwd" name="passwd" class="form-control" placeholder="변경하지 않으려면 비워두세요">
+                </div>
+                <div class="btn-group btn-group-end">
+                    <a href="/board/list" class="btn btn-secondary">글목록</a>
+                    <button type="submit" class="btn btn-primary">정보 수정</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

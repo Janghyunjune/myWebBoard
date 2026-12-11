@@ -1,18 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글 삭제</title>
+    <title>글 삭제 결과 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글 삭제</h1>
-    <% if (error) { %>
-        <p style="color: red;">글 삭제 오류 입니다.</p>
-        <button type="button" onclick="history.go(-1)">돌아가기</button>
-    <% } else { %>
-        <p style="color: green;">글 삭제가 완료되었습니다.</p>
-        <button type="button" onclick="location.href='/board/list'">글목록</button>
-    <% } %>
+    <div class="auth-wrapper">
+        <div class="card">
+            <div class="auth-title">
+                <h1>글 삭제</h1>
+            </div>
+            <% if (error) { %>
+                <div class="alert alert-error"><%= typeof msg !== 'undefined' && msg ? msg : '글 삭제 오류 입니다.' %></div>
+                <div class="btn-group btn-group-center">
+                    <button type="button" onclick="history.go(-1)" class="btn btn-secondary">돌아가기</button>
+                    <a href="/board/list" class="btn btn-primary">글목록</a>
+                </div>
+            <% } else { %>
+                <div class="alert alert-success">글 삭제가 완료되었습니다.</div>
+                <div class="btn-group btn-group-center">
+                    <a href="/board/list" class="btn btn-primary">글목록</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,49 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게시판 목록</title>
+    <title>게시판 목록 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>게시판 목록</h1>
-    <table border="1">
-        <tr>
-            <th>글번호</th>
-            <th>작성자</th>
-            <th>제목</th>
-            <th>작성일</th>
-            <th>조회수</th>
-        </tr>
-        <% for (let i = 0; i < rows.length; i++) { 
-            let row = rows[i]; %>
-        <tr>
-            <td><%= row.idx %></td>
-            <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
-            <td><%= row.reg_date %></td>
-            <td><%= row.hit %></td>
-        </tr>
-        <% } %>
-    </table>
-    <%
-        let prev = Number(page) - 1;
-        let next = Number(page) + 1;
-    %>
-    <table>
-        <tr>
-            <td width="33%">
-                <% if (prev >= 0) { %>
-                <a href="/board/list/<%= prev %>">[이전]</a>
-                <% } %>
-            </td>
-            <td></td>
-            <td width="33%">
-                <% if (next < totalPage) { %>
-                <a href="/board/list/<%= next %>">[다음]</a>
-                <% } %>
-            </td>
-        </tr>
-    </table>
+    <%- include('partials/header') %>
+    <div class="container">
+        <div class="card">
+            <div class="page-header">
+                <div>
+                    <h1>게시판 목록</h1>
+                    <p class="subtitle">전체 <%= totalCount %>개의 게시글</p>
+                </div>
+                <a href="/board/write" class="btn btn-primary">글쓰기</a>
+            </div>
+
+            <div class="toolbar">
+                <form action="/board/list/0" method="get" class="search-form">
+                    <select name="searchType">
+                        <option value="title" <%= searchType === 'title' ? 'selected' : '' %>>제목</option>
+                        <option value="userid" <%= searchType === 'userid' ? 'selected' : '' %>>작성자</option>
+                        <option value="content" <%= searchType === 'content' ? 'selected' : '' %>>내용</option>
+                    </select>
+                    <input type="text" name="keyword" value="<%= keyword %>" placeholder="검색어 입력">
+                    <select name="sort" onchange="this.form.submit()">
+                        <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
+                        <option value="hit" <%= sort === 'hit' ? 'selected' : '' %>>조회수순</option>
+                    </select>
+                    <input type="hidden" name="mine" value="<%= mine %>">
+                    <button type="submit" class="btn btn-secondary btn-sm">검색</button>
+                    <% if (keyword || sort !== 'latest' || mine === '1') { %>
+                        <a href="/board/list" class="btn btn-secondary btn-sm">초기화</a>
+                    <% } %>
+                </form>
+
+                <div class="btn-group">
+                    <a href="/board/list?mine=<%= mine === '1' ? '0' : '1' %><%= keyword ? '&searchType=' + encodeURIComponent(searchType) + '&keyword=' + encodeURIComponent(keyword) : '' %><%= sort !== 'latest' ? '&sort=' + sort : '' %>"
+                       class="btn btn-sm <%= mine === '1' ? 'btn-active' : 'btn-secondary' %>">
+                        <%= mine === '1' ? '전체 글 보기' : '내 글만 보기' %>
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="board-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px;">번호</th>
+                            <th>제목</th>
+                            <th style="width: 110px;">작성자</th>
+                            <th style="width: 170px;">작성일</th>
+                            <th style="width: 80px;">조회수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (rows.length === 0) { %>
+                            <tr>
+                                <td colspan="5" class="empty-row">등록된 게시글이 없습니다.</td>
+                            </tr>
+                        <% } else { %>
+                            <% for (let i = 0; i < rows.length; i++) {
+                                let row = rows[i]; %>
+                            <tr>
+                                <td><%= row.idx %></td>
+                                <td class="title-cell">
+                                    <a href="/board/view/<%= row.idx %>?page=<%= page %><%= queryString ? '&' + queryString.slice(1) : '' %>"><%= row.title %></a>
+                                </td>
+                                <td><%= row.userid %></td>
+                                <td><%= row.reg_date %></td>
+                                <td><%= row.hit %></td>
+                            </tr>
+                            <% } %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <%
+                let prev = Number(page) - 1;
+                let next = Number(page) + 1;
+            %>
+            <div class="pagination">
+                <div>
+                    <% if (prev >= 0) { %>
+                        <a href="/board/list/<%= prev %><%= queryString %>" class="btn btn-secondary btn-sm">[이전]</a>
+                    <% } %>
+                </div>
+                <div class="page-info">
+                    <%= totalPage > 0 ? (Number(page) + 1) + ' / ' + totalPage + ' 페이지' : '0 / 0 페이지' %>
+                </div>
+                <div>
+                    <% if (next < totalPage) { %>
+                        <a href="/board/list/<%= next %><%= queryString %>" class="btn btn-secondary btn-sm">[다음]</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

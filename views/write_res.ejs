@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글쓰기</title>
+    <title>글쓰기 결과 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글쓰기</h1>
-    <% if( error ) { %>
-        <p><%= msg %></p>
-        <button onclick="history.go(-1);">이전으로</button>
-    <% } else { %>
-        <p>글이 정상적으로 등록되었습니다.</p>
-        <button onclick="location.href='/board/list'">글목록</button>
-    <% } %>
+    <div class="auth-wrapper">
+        <div class="card">
+            <div class="auth-title">
+                <h1>글쓰기</h1>
+            </div>
+            <% if (error) { %>
+                <div class="alert alert-error"><%= msg %></div>
+                <div class="btn-group btn-group-center">
+                    <button type="button" onclick="history.go(-1);" class="btn btn-secondary">이전으로</button>
+                </div>
+            <% } else { %>
+                <div class="alert alert-success">글이 정상적으로 등록되었습니다.</div>
+                <div class="btn-group btn-group-center">
+                    <a href="/board/list" class="btn btn-primary">글목록</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
 </body>
 </html>

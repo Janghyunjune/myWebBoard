@@ -1,0 +1,13 @@
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="/board/list" class="brand">myWebBoard</a>
+        <div class="nav-right">
+            <% if (typeof loginUser !== 'undefined' && loginUser && loginUser.userid) { %>
+                <span class="user-badge"><strong><%= loginUser.name %></strong> (<%= loginUser.userid %>)</span>
+                <a href="/board/list" class="btn btn-secondary btn-sm">글목록</a>
+                <a href="/users/info" class="btn btn-secondary btn-sm">내 정보</a>
+                <a href="/users/logout" class="btn btn-secondary btn-sm">로그아웃</a>
+            <% } %>
+        </div>
+    </div>
+</header>

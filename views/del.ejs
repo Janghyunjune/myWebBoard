@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글 삭제</title>
+    <title>글 삭제 - myWebBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글 삭제</h1>
-    <form name="del" action="" method="post">
-        <p>정말로 삭제하시겠습니까?</p>
-        <button type="button" onclick="history.go(-1)">취소</button>
-        <input type="submit" value="삭제">
-    </form>
+    <%- include('partials/header') %>
+    <div class="auth-wrapper">
+        <div class="card confirm-box">
+            <h1>글 삭제</h1>
+            <p><strong>"<%= row.title %>"</strong> 글을 정말로 삭제하시겠습니까?</p>
+            <form name="del" action="/board/del/<%= idx %>" method="post">
+                <div class="btn-group btn-group-center">
+                    <button type="button" onclick="history.go(-1)" class="btn btn-secondary">취소</button>
+                    <input type="submit" value="삭제" class="btn btn-danger">
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
